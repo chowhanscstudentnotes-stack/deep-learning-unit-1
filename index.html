@@ -1,0 +1,421 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Learning – Unit 1 | COCSIT</title>
+<style>
+:root{--navy:#102b50;--blue:#1769aa;--gold:#e6ad35;--light:#f3f7fc;--ink:#26364a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--ink);line-height:1.65}
+header{background:linear-gradient(120deg,#102b50,#1769aa);color:white;padding:35px 7%;text-align:center}
+header h1{font-size:34px;margin:5px}
+header p{margin:6px}
+nav{background:#fff;padding:12px 5%;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
+nav a{color:var(--navy);text-decoration:none;font-weight:bold;font-size:14px}
+nav a:hover{color:var(--blue)}
+main{max-width:1100px;margin:auto;padding:22px}
+section{background:white;margin:22px 0;padding:25px;border-radius:13px;box-shadow:0 3px 14px #102b5010;scroll-margin-top:75px}
+h2{color:var(--navy);border-bottom:3px solid var(--gold);padding-bottom:9px}
+h3{color:var(--blue);margin-top:22px}
+.card{background:#f3f7fc;padding:15px;border-left:4px solid var(--blue);border-radius:7px;margin:15px 0}
+.formula{background:#102b50;color:white;padding:16px;border-radius:8px;text-align:center;font-size:19px;margin:15px 0;overflow-x:auto}
+.diagram{background:#f8fbff;padding:15px;border:1px solid #dbe6f3;border-radius:10px;text-align:center;margin:15px 0}
+svg{max-width:100%;height:auto}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th,td{border:1px solid #d9e2ee;padding:10px;text-align:left}
+th{background:#e8f0fa;color:var(--navy)}
+button{background:var(--blue);color:white;border:0;border-radius:6px;padding:10px 17px;cursor:pointer;margin:5px}
+button:hover{background:var(--navy)}
+input{padding:9px;border:1px solid #aab8c8;border-radius:5px;width:90px}
+.quiz-question{padding:16px;border:1px solid #dce5ef;border-radius:8px;margin:15px 0}
+.option{display:block;padding:7px;cursor:pointer}
+.correct{color:green;font-weight:bold}
+.wrong{color:#c62828;font-weight:bold}
+footer{text-align:center;background:var(--navy);color:white;padding:22px;margin-top:35px}
+.small{font-size:13px;color:#617187}
+</style>
+</head>
+<body>
+<header>
+<p>COLLEGE OF COMPUTER SCIENCE AND INFORMATION TECHNOLOGY, LATUR</p>
+<h1>DEEP LEARNING – UNIT 1</h1>
+<h3 style="color:#ffdc86">Artificial Neural Networks</h3>
+<p>Interactive Learning Resource | Department of AI & ML</p>
+</header>
+
+<nav>
+<a href="#objectives">Objectives</a>
+<a href="#neuron">Biological Neuron</a>
+<a href="#math">Mathematical Model</a>
+<a href="#topology">ANN Topology</a>
+<a href="#separability">Separability</a>
+<a href="#perceptron">Perceptron</a>
+<a href="#quiz">15 MCQs</a>
+</nav>
+
+<main>
+<section id="objectives">
+<h2>Unit 1: Learning Objectives</h2>
+<p>Artificial Neural Networks (ANNs) are computing systems inspired by the structure and working principles of biological neural networks. They learn patterns from data and are widely used in artificial intelligence.</p>
+<div class="card">
+<b>After studying this unit, students will be able to:</b>
+<ul>
+<li>Explain the structure and function of a biological neuron.</li>
+<li>Describe the mathematical model of an artificial neuron.</li>
+<li>Understand ANN architecture and network topology.</li>
+<li>Differentiate feedforward and feedback architectures.</li>
+<li>Explain linear and non-linear separability.</li>
+<li>Apply the perceptron learning rule and update weights.</li>
+</ul>
+</div>
+</section>
+
+<section id="neuron">
+<h2>1. Introduction to a Biological Neuron</h2>
+<h3>What is a neuron?</h3>
+<p>A neuron is a specialised nerve cell that receives, processes and transmits information through electrical and chemical signals. Neurons are the basic structural and functional units of the nervous system.</p>
+<h3>Structure of a biological neuron</h3>
+<div class="diagram">
+<svg viewBox="0 0 720 310" role="img" aria-label="Labelled biological neuron diagram">
+<g stroke="#1769aa" stroke-width="4" fill="none" stroke-linecap="round">
+<path d="M180 145 L110 75 M180 145 L90 145 M180 145 L115 220 M180 145 L155 55 M180 145 L155 245"/>
+<path d="M220 145 Q330 145 445 145 L575 145"/>
+<path d="M575 145 L620 110 M575 145 L625 145 M575 145 L620 180"/>
+</g>
+<ellipse cx="195" cy="145" rx="45" ry="38" fill="#f5c56a" stroke="#a66b15" stroke-width="3"/>
+<circle cx="200" cy="145" r="13" fill="#1769aa"/>
+<g fill="#dceafa" stroke="#1769aa" stroke-width="2">
+<rect x="285" y="127" width="52" height="36" rx="17"/>
+<rect x="355" y="127" width="52" height="36" rx="17"/>
+<rect x="425" y="127" width="52" height="36" rx="17"/>
+</g>
+<g fill="#26364a" font-size="14">
+<text x="35" y="35">Dendrites</text><text x="155" y="205">Cell body</text>
+<text x="175" y="151" font-size="11">Nucleus</text>
+<text x="320" y="105">Axon</text><text x="355" y="190">Myelin sheath</text>
+<text x="565" y="75">Axon terminals</text>
+</g>
+<g stroke="#d19b31" stroke-width="2"><path d="M90 40 L130 90"/><path d="M205 195 L205 180"/><path d="M380 108 L380 125"/><path d="M595 82 L610 115"/></g>
+</svg>
+<p class="small">Simplified educational illustration of a biological neuron.</p>
+</div>
+<h3>Major parts and their functions</h3>
+<table>
+<tr><th>Part</th><th>Function</th></tr>
+<tr><td>Dendrites</td><td>Receive signals from other neurons.</td></tr>
+<tr><td>Cell body (Soma)</td><td>Contains the nucleus and integrates incoming signals.</td></tr>
+<tr><td>Nucleus</td><td>Controls cell activities.</td></tr>
+<tr><td>Axon</td><td>Carries nerve impulses away from the cell body.</td></tr>
+<tr><td>Myelin sheath</td><td>Insulates the axon and helps signals travel faster.</td></tr>
+<tr><td>Axon terminals</td><td>Transmit signals to other cells through synapses.</td></tr>
+</table>
+<h3>How does a neuron work?</h3>
+<ol>
+<li>Dendrites receive signals.</li>
+<li>The cell body integrates the incoming signals.</li>
+<li>If the threshold is reached, an action potential is generated.</li>
+<li>The signal travels along the axon.</li>
+<li>Axon terminals communicate with another cell.</li>
+</ol>
+<div class="card"><b>Real-life example:</b> When you touch a hot object, sensory neurons carry information towards the nervous system. The nervous system processes it and helps produce a response, such as withdrawing your hand.</div>
+</section>
+
+<section id="math">
+<h2>2. Mathematical Model of an Artificial Neuron</h2>
+<p>An artificial neuron is a mathematical computing unit inspired by a biological neuron. It receives numerical inputs, multiplies them by weights, adds a bias and applies an activation function.</p>
+<div class="diagram">
+<svg viewBox="0 0 650 310" role="img" aria-label="Artificial neuron mathematical model">
+<g stroke="#1769aa" stroke-width="2" fill="none">
+<path d="M80 65 L290 145 M80 145 L290 145 M80 225 L290 145 M390 145 L520 145"/>
+</g>
+<g fill="#e6f0fc" stroke="#1769aa" stroke-width="2">
+<circle cx="80" cy="65" r="27"/><circle cx="80" cy="145" r="27"/><circle cx="80" cy="225" r="27"/>
+<circle cx="340" cy="145" r="52"/><rect x="520" y="110" width="100" height="70" rx="12"/>
+</g>
+<g fill="#102b50" font-size="17" text-anchor="middle">
+<text x="80" y="71">x₁</text><text x="80" y="151">x₂</text><text x="80" y="231">xₙ</text>
+<text x="340" y="151">Σ</text><text x="570" y="151">f(z)</text>
+</g>
+<g fill="#26364a" font-size="14" text-anchor="middle">
+<text x="180" y="76">w₁</text><text x="180" y="132">w₂</text><text x="180" y="214">wₙ</text>
+<text x="340" y="72">+ bias b</text><text x="570" y="205">Output y</text>
+</g>
+</svg>
+</div>
+<h3>Mathematical equations</h3>
+<p><b>Step 1: Weighted sum</b></p>
+<div class="formula">z = w₁x₁ + w₂x₂ + ... + wₙxₙ + b</div>
+<p><b>Step 2: Activation function</b></p>
+<div class="formula">y = f(z)</div>
+<p>Here, x represents input, w represents weight, b represents bias, z is the weighted sum, f is the activation function and y is the output.</p>
+<h3>Worked example</h3>
+<p>Suppose x₁ = 2, x₂ = 3, w₁ = 0.5, w₂ = 0.4 and b = 1.</p>
+<div class="formula">z = (2 × 0.5) + (3 × 0.4) + 1 = 3.2</div>
+<p>For a step activation function with threshold 0, the output is 1 because z is greater than or equal to 0.</p>
+<h3>Biological vs Artificial Neuron</h3>
+<table>
+<tr><th>Biological neuron</th><th>Artificial neuron</th></tr>
+<tr><td>Dendrites</td><td>Input values</td></tr>
+<tr><td>Synaptic strength</td><td>Weights</td></tr>
+<tr><td>Cell body integration</td><td>Weighted summation</td></tr>
+<tr><td>Firing threshold</td><td>Activation function</td></tr>
+<tr><td>Axon output</td><td>Predicted output</td></tr>
+</table>
+</section>
+
+<section id="topology">
+<h2>3. Topology of Artificial Neural Networks</h2>
+<p>ANN topology refers to the arrangement of neurons, layers and connections in a neural network. It determines how information travels through the network.</p>
+<h3>Basic ANN architecture</h3>
+<div class="diagram">
+<svg viewBox="0 0 650 260" role="img" aria-label="Artificial neural network with input hidden and output layers">
+<g stroke="#9bb8d8" stroke-width="1.5">
+<path d="M110 60 L300 45 M110 60 L300 130 M110 60 L300 215 M110 130 L300 45 M110 130 L300 130 M110 130 L300 215 M110 200 L300 45 M110 200 L300 130 M110 200 L300 215 M300 45 L520 100 M300 130 L520 100 M300 215 L520 100"/>
+</g>
+<g fill="#dceafa" stroke="#1769aa" stroke-width="2">
+<circle cx="110" cy="60" r="22"/><circle cx="110" cy="130" r="22"/><circle cx="110" cy="200" r="22"/>
+<circle cx="300" cy="45" r="22"/><circle cx="300" cy="130" r="22"/><circle cx="300" cy="215" r="22"/>
+<circle cx="520" cy="100" r="27"/>
+</g>
+<g fill="#102b50" text-anchor="middle" font-size="14">
+<text x="110" y="250">Input layer</text><text x="300" y="250">Hidden layer</text><text x="520" y="155">Output</text>
+</g>
+</svg>
+</div>
+<h3>Main layers</h3>
+<ul>
+<li><b>Input layer:</b> Receives the input features.</li>
+<li><b>Hidden layer:</b> Processes information through weighted connections and activation functions.</li>
+<li><b>Output layer:</b> Produces the final prediction or classification.</li>
+</ul>
+<h3>A. Feedforward Neural Network</h3>
+<p>In a feedforward neural network, information moves from the input layer towards the output layer. There are no feedback connections in a standard feedforward architecture.</p>
+<div class="card"><b>Example:</b> A model receives student attendance and internal marks and predicts whether a student is likely to pass.</div>
+<h3>B. Feedback / Recurrent Architecture</h3>
+<p>In a feedback network, connections allow information from a later stage or previous processing state to influence subsequent processing. Recurrent Neural Networks (RNNs) use feedback connections to maintain information about earlier inputs.</p>
+<div class="card"><b>Example:</b> In language modelling, an RNN can use information from previously processed words to help predict the next word.</div>
+<table>
+<tr><th>Feedforward network</th><th>Feedback / recurrent network</th></tr>
+<tr><td>Information flows forward.</td><td>Connections can carry information back or maintain a state.</td></tr>
+<tr><td>No cyclic connections in the standard architecture.</td><td>Contains recurrent connections.</td></tr>
+<tr><td>Suitable for many classification tasks.</td><td>Useful for sequential data.</td></tr>
+</table>
+<p class="small">Note: Feedback/recurrent architecture is a network connectivity concept. Backpropagation is a training algorithm used to calculate gradients; the two terms should not be confused.</p>
+</section>
+
+<section id="separability">
+<h2>4. Linear and Non-linear Separability</h2>
+<h3>What is linear separability?</h3>
+<p>A dataset is linearly separable when a straight line (in two dimensions), plane (in three dimensions) or hyperplane (in higher dimensions) can separate its classes without classification errors.</p>
+<div class="diagram">
+<b>Linearly separable data</b>
+<svg viewBox="0 0 500 240" role="img" aria-label="Linearly separable data plot">
+<path d="M45 205 L465 205 M45 205 L45 20" stroke="#26364a" stroke-width="2"/>
+<path d="M65 190 L420 35" stroke="#e0a42d" stroke-width="3"/>
+<g fill="#1769aa"><circle cx="90" cy="160" r="7"/><circle cx="130" cy="180" r="7"/><circle cx="175" cy="145" r="7"/><circle cx="205" cy="175" r="7"/></g>
+<g fill="#d65b50"><circle cx="280" cy="70" r="7"/><circle cx="330" cy="85" r="7"/><circle cx="370" cy="45" r="7"/><circle cx="410" cy="65" r="7"/></g>
+<text x="350" y="220" font-size="13">Feature X</text><text x="48" y="17" font-size="13">Feature Y</text>
+</svg>
+<p class="small">The straight line separates the two classes.</p>
+</div>
+<h3>Example: AND logic gate</h3>
+<table>
+<tr><th>Input A</th><th>Input B</th><th>Output</th></tr>
+<tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr>
+</table>
+<h3>What is non-linear separability?</h3>
+<p>A dataset is non-linearly separable when a single straight line or hyperplane cannot separate the classes correctly. A curved boundary or more complex decision boundary may be required.</p>
+<div class="diagram">
+<b>Non-linearly separable data</b>
+<svg viewBox="0 0 500 240" role="img" aria-label="XOR style non linearly separable data">
+<path d="M45 205 L465 205 M45 205 L45 20" stroke="#26364a" stroke-width="2"/>
+<g fill="#1769aa"><circle cx="100" cy="165" r="9"/><circle cx="380" cy="55" r="9"/></g>
+<g fill="#d65b50"><circle cx="100" cy="55" r="9"/><circle cx="380" cy="165" r="9"/></g>
+<text x="240" y="225" font-size="13">Feature X</text>
+<text x="50" y="17" font-size="13">Feature Y</text>
+</svg>
+<p class="small">Opposite corners belong to the same class, as in XOR.</p>
+</div>
+<h3>Example: XOR logic gate</h3>
+<table>
+<tr><th>A</th><th>B</th><th>XOR output</th></tr>
+<tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr>
+</table>
+<div class="card"><b>Important concept:</b> A single-layer perceptron cannot learn the XOR function because XOR is not linearly separable. A multilayer network with suitable non-linear activation functions can learn it.</div>
+<table>
+<tr><th>Linear separability</th><th>Non-linear separability</th></tr>
+<tr><td>One straight decision boundary is sufficient.</td><td>A curved or more complex boundary is needed.</td></tr>
+<tr><td>AND and OR are examples.</td><td>XOR is an example.</td></tr>
+<tr><td>Can be learned by a single-layer perceptron.</td><td>Requires a more expressive model, such as a multilayer network.</td></tr>
+</table>
+</section>
+
+<section id="perceptron">
+<h2>5. Perceptron Learning Rule</h2>
+<h3>What is a perceptron?</h3>
+<p>A perceptron is a basic artificial neuron used for binary classification. It calculates a weighted sum of inputs and applies a threshold-based activation function to predict a class.</p>
+<h3>Perceptron architecture</h3>
+<div class="diagram">
+<svg viewBox="0 0 600 250" role="img" aria-label="Perceptron architecture">
+<g stroke="#1769aa" stroke-width="2" fill="none">
+<path d="M90 55 L280 120 M90 125 L280 125 M90 195 L280 130 M370 125 L500 125"/>
+</g>
+<g fill="#e5f0fc" stroke="#1769aa" stroke-width="2">
+<circle cx="90" cy="55" r="23"/><circle cx="90" cy="125" r="23"/><circle cx="90" cy="195" r="23"/>
+<circle cx="325" cy="125" r="48"/><rect x="500" y="90" width="75" height="70" rx="10"/>
+</g>
+<g fill="#102b50" text-anchor="middle" font-size="16">
+<text x="90" y="61">x₁</text><text x="90" y="131">x₂</text><text x="90" y="201">xₙ</text>
+<text x="325" y="131">Σ</text><text x="537" y="132">y</text>
+</g>
+<g fill="#26364a" font-size="14"><text x="175" y="50">w₁</text><text x="175" y="112">w₂</text><text x="175" y="187">wₙ</text><text x="310" y="55">+ b</text></g>
+</svg>
+</div>
+<h3>Perceptron equations</h3>
+<p><b>Weighted sum:</b></p>
+<div class="formula">z = Σ(wᵢxᵢ) + b</div>
+<p><b>Step activation:</b></p>
+<div class="formula">y = 1 if z ≥ 0; otherwise y = 0</div>
+<p><b>Error:</b></p>
+<div class="formula">e = t − y</div>
+<p><b>Weight adjustment:</b></p>
+<div class="formula">wᵢ(new) = wᵢ(old) + η(t − y)xᵢ</div>
+<p><b>Bias adjustment:</b></p>
+<div class="formula">b(new) = b(old) + η(t − y)</div>
+<p>Here, η is the learning rate, t is the target output, y is the predicted output and e is the prediction error.</p>
+<h3>Steps in the perceptron learning algorithm</h3>
+<ol>
+<li>Initialise weights and bias, often with zero or small values.</li>
+<li>Provide training input values.</li>
+<li>Calculate the weighted sum.</li>
+<li>Apply the activation function to get the predicted output.</li>
+<li>Calculate the error.</li>
+<li>Update weights and bias using the learning rule.</li>
+<li>Repeat for training examples until the stopping condition is met.</li>
+</ol>
+<h3>Worked example: One weight update</h3>
+<p>Assume x₁ = 1, x₂ = 1, w₁ = 0.2, w₂ = 0.1, b = 0, learning rate η = 0.1 and target t = 1.</p>
+<p>Weighted sum = (1 × 0.2) + (1 × 0.1) + 0 = 0.3.</p>
+<p>Predicted output y = 1. Therefore, error = 1 − 1 = 0. No weight adjustment is needed.</p>
+<p>Now suppose the target is 0 instead. The error becomes −1.</p>
+<p>w₁(new) = 0.2 + 0.1 × (−1) × 1 = 0.1</p>
+<p>w₂(new) = 0.1 + 0.1 × (−1) × 1 = 0</p>
+<p>b(new) = 0 + 0.1 × (−1) = −0.1</p>
+<h3>Try the weight adjustment yourself</h3>
+<div class="card">
+<p>Enter the values and calculate updated weights.</p>
+<label>Input x₁ <input id="x1" type="number" value="1" step="any"></label>
+<label>Input x₂ <input id="x2" type="number" value="1" step="any"></label><br><br>
+<label>Weight w₁ <input id="w1" type="number" value="0.2" step="any"></label>
+<label>Weight w₂ <input id="w2" type="number" value="0.1" step="any"></label><br><br>
+<label>Bias <input id="bias" type="number" value="0" step="any"></label>
+<label>Learning rate <input id="eta" type="number" value="0.1" step="any"></label><br><br>
+<label>Target (0 or 1) <input id="target" type="number" value="0" min="0" max="1" step="1"></label>
+<button onclick="calculate()">Calculate update</button>
+<div id="result" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="quiz">
+<h2>6. Unit 1 Assessment – 15 MCQs</h2>
+<p>Select one answer for each question and click Submit Quiz to see your score and explanations.</p>
+<div id="questions"></div>
+<button onclick="submitQuiz()">Submit Quiz</button>
+<button onclick="resetQuiz()">Reset Quiz</button>
+<h3 id="score" aria-live="polite"></h3>
+<div id="feedback"></div>
+</section>
+
+<section>
+<h2>Quick Revision – Key Takeaways</h2>
+<ul>
+<li>A biological neuron receives, integrates and transmits information.</li>
+<li>An artificial neuron uses inputs, weights, bias and an activation function.</li>
+<li>ANN topology describes the arrangement and connections of neurons.</li>
+<li>Feedforward networks transmit information forward; recurrent networks use feedback connections.</li>
+<li>AND and OR are linearly separable; XOR is not linearly separable.</li>
+<li>The perceptron learning rule adjusts weights and bias based on prediction error.</li>
+<li>A single-layer perceptron cannot solve a non-linearly separable problem such as XOR.</li>
+</ul>
+</section>
+</main>
+
+<footer>
+<b>Deep Learning – Unit 1 | COCSIT, Latur</b>
+<p>Department of Artificial Intelligence & Machine Learning</p>
+<p class="small">Interactive educational resource for undergraduate students.</p>
+</footer>
+
+<script>
+function calculate(){
+ const x1=Number(document.getElementById('x1').value);
+ const x2=Number(document.getElementById('x2').value);
+ const w1=Number(document.getElementById('w1').value);
+ const w2=Number(document.getElementById('w2').value);
+ const b=Number(document.getElementById('bias').value);
+ const eta=Number(document.getElementById('eta').value);
+ const t=Number(document.getElementById('target').value);
+ if(![x1,x2,w1,w2,b,eta,t].every(Number.isFinite)||eta<0||![0,1].includes(t)){
+ document.getElementById('result').textContent="Please enter valid numeric values and a target of 0 or 1.";
+ return;
+ }
+ const z=w1*x1+w2*x2+b;
+ const y=z>=0?1:0;
+ const e=t-y;
+ const nw1=w1+eta*e*x1;
+ const nw2=w2+eta*e*x2;
+ const nb=b+eta*e;
+ document.getElementById('result').innerHTML=
+ `<p>Weighted sum z = ${z.toFixed(3)}</p>
+ <p>Predicted output y = ${y}; target t = ${t}; error = ${e}</p>
+ <p><b>New w₁ = ${nw1.toFixed(3)}</b></p>
+ <p><b>New w₂ = ${nw2.toFixed(3)}</b></p>
+ <p><b>New bias = ${nb.toFixed(3)}</b></p>`;
+}
+const quiz=[
+["What is the basic structural unit of the nervous system?",["Neuron","Axon","Synapse","Dendrite"],0,"A neuron is the basic structural and functional unit of the nervous system."],
+["Which part of a neuron receives signals?",["Axon","Dendrites","Myelin sheath","Nucleus"],1,"Dendrites receive signals from other neurons."],
+["What is the artificial equivalent of synaptic strength?",["Bias","Output","Weight","Threshold"],2,"Weights represent the strength of connections between artificial neurons."],
+["What does bias do in an artificial neuron?",["Adds an adjustable offset","Stores images","Removes inputs","Counts layers"],0,"Bias shifts the weighted sum and helps adjust the decision boundary."],
+["Which equation represents a neuron's output?",["y = f(z)","y = x + w only","y = b − x","y = w/x"],0,"The activation function f is applied to the weighted sum z."],
+["Which layer receives the original features?",["Output","Hidden","Input","Feedback"],2,"The input layer receives the input features."],
+["In a standard feedforward network, information moves:",["Backward only","Forward towards output","Randomly","In circles"],1,"A standard feedforward network passes information from input to output."],
+["Which network uses recurrent connections?",["Feedforward network","Recurrent network","Single straight line","Decision table"],1,"Recurrent networks use connections that carry information across processing steps."],
+["What is linear separability?",["Classes separated by a hyperplane","Classes with no labels","Only curved boundaries","Random predictions"],0,"A hyperplane can separate linearly separable classes."],
+["Which logic gate is not linearly separable?",["AND","OR","XOR","NOT"],2,"XOR cannot be separated by one straight decision boundary."],
+["Which model cannot learn XOR by itself?",["Single-layer perceptron","Multilayer network","Suitable nonlinear model","Deep neural network"],0,"A single-layer perceptron has only a linear decision boundary."],
+["What is the perceptron error formula?",["t − y","t + y","w × b","x − b"],0,"The error is the target minus the predicted output."],
+["What does η represent in the learning rule?",["Number of layers","Learning rate","Output class","Input count"],1,"The learning rate controls the size of each parameter update."],
+["When the prediction is correct, what is the perceptron error?",["1","−1","0","η"],2,"If target and prediction are equal, their difference is zero."],
+["Which parameters are adjusted by the perceptron learning rule?",["Weights and bias","Only inputs","Only activation names","Only layers"],0,"The learning rule updates weights and bias based on prediction error."]
+];
+function renderQuiz(){
+ const box=document.getElementById('questions');
+ box.innerHTML=quiz.map((q,i)=>`<div class="quiz-question">
+ <b>${i+1}. ${q[0]}</b>
+ ${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${String.fromCharCode(65+j)}. ${o}</label>`).join('')}
+ <div id="ex${i}"></div></div>`).join('');
+}
+function submitQuiz(){
+ let score=0,feedback="";
+ quiz.forEach((q,i)=>{
+ const selected=document.querySelector(`input[name="q${i}"]:checked`);
+ const correct=selected && Number(selected.value)===q[2];
+ if(correct)score++;
+ document.getElementById(`ex${i}`).innerHTML=
+ `<p class="${correct?'correct':'wrong'}">${correct?'Correct!':'Incorrect.'} ${q[3]} ${!selected?'No option selected.':''}</p>`;
+ });
+ document.getElementById('score').textContent=`Your score: ${score} / ${quiz.length} (${Math.round(score/quiz.length*100)}%)`;
+}
+function resetQuiz(){
+ renderQuiz();
+ document.getElementById('score').textContent='';
+}
+renderQuiz();
+</script>
+</body>
+</html>
